@@ -12,17 +12,27 @@ AOE-AZ is a proposed university assessment system for open-ended answers in Azer
 
 ## Project status and next decision
 
-This checkout contains the project overview, design and data-handling notes, and directories for future application code and tests. The exam flow is planned. The first university pilot is intended for formative assessment with instructor oversight.
+This checkout contains a runnable example of a rubric-scored Azerbaijani answer and its instructor review. It uses a synthetic answer and a fixed scorer proposal. The full exam flow is planned. The first university pilot is intended for formative assessment with instructor oversight.
 
-The next design decision is what information one scored answer must provide for instructor review, for updating the estimate of student knowledge, and for selecting the next question. The backend framework, database, model provider, and training strategy are open. See the [design notes](docs/README.md).
+The scored-answer component exposes the original proposal, instructor decision, and effective scores and observations. The next design decision is how learner-state estimation and question selection should use that information. The backend framework, database, model provider, and training strategy are open. See the [design notes](docs/README.md).
+
+## Run the scored-answer example
+
+From the repository root, run this command with Python 3.10 or later.
+
+~~~sh
+python -X utf8 -B -m app.scored_answer_example
+~~~
+
+The example prints the fixed scorer proposal, its evidence, and the instructor correction with the effective scores. The "water" criterion shows how the instructor changes both the points and what the cited passage demonstrates.
 
 ## Repository map
 
 | Path | Purpose |
 | --- | --- |
 | [docs/](docs/) | System design notes and [assessment data guidance](docs/data-handling.md). |
-| [app/](app/) | Future application code. |
-| [tests/](tests/) | Future verification of assessment behavior. |
+| [app/](app/) | Scored-answer component and synthetic example. |
+| [tests/](tests/) | Tests for scoring and review. |
 | [data/](data/) | Guidance on trackable schemas, synthetic examples, and local private data. |
 
 ## Assessment data

@@ -1,11 +1,13 @@
 # System design
 
-Record design decisions here as they are agreed. The first decision is what information one scored answer must provide to the rest of the assessment.
+The scored-answer component links a question ID and answer ID to a rubric ID and version. The rubric defines criterion IDs and maximum points. A scorer proposal supplies points, a reason, and one observation for each criterion. Totals are derived from the criterion points.
 
-| Consumer | Design question |
+| Consumer | Available information |
 | --- | --- |
-| Instructor review | Which proposed criterion scores, supporting passages, and uncertainty details does the instructor need to review an answer and record an override? |
-| Learner-state estimation | Which observations show understanding or possible misconceptions, and how should the estimate reflect uncertainty or a later override? |
-| Question selection | Which evidence about the student's knowledge should affect the next question, and what should happen while a review is pending? |
+| Instructor review | The answer, rubric, original proposal, and exact answer quotations. The instructor can confirm the proposal or correct points, an observation, or both, with reasons. |
+| Learner-state estimation | The effective criterion scores and observations together with the review status. A pending result reflects the proposal. A reviewed result reflects the instructor decision. |
+| Question selection | The same effective result, review status, and question and rubric references. How to use those inputs to choose the next question remains a design decision. |
 
-Decide which references the decision history needs to connect a score and any override to the answer, rubric version, estimate update, and selected question.
+An observation distinguishes demonstrated understanding, an explicit contradiction, and insufficient evidence. Demonstrated understanding and explicit contradictions require a quotation. Insufficient evidence can stand without one. The component verifies that each quotation occurs verbatim in the answer. The scorer and instructor judge what it supports.
+
+The component keeps the original proposal alongside one instructor decision. Effective scores and observations apply the recorded corrections to that proposal. How to connect the resulting assessment to later learner-state updates and question selections remains open.

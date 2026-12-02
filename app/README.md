@@ -1,3 +1,3 @@
 # Application code
 
-Add application code here after the project owner reviews the foundation and chooses an implementation architecture.
+This directory contains the scored-answer component and its synthetic example. See the [project README](../README.md#run-the-scored-answer-example) for the command.
