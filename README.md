@@ -48,3 +48,7 @@ The wider project also studies how evidence of a student’s understanding could
 ## Assessment data
 
 Public examples use synthetic answers. Real student responses, exam scans, identifying details and private review notes belong in access-controlled, university-approved storage. [Data-handling guidance](docs/data-handling.md) · [Original Azerbaijani overview](https://github.com/celalthedon/aoe-az/blob/e50fc57c3094b3e046cd29e8794d47b70dda2f44/README.md)
+
+## Copyright and permissions
+
+All rights reserved. For reuse of the original code, text or illustrations, see the [copyright and permissions notice](LICENSE.md).
