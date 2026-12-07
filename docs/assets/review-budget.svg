@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="162" viewBox="0 0 560 142" role="img" aria-labelledby="title desc">
+  <title id="title">16 cavabdan hansı 3-ü?</title>
+  <desc id="desc">Dörd sütun və dörd sırada 16 vərəq. Üçü qalın haşiyə və ştrixlə nümunə olaraq işarələnib.</desc>
+  <defs>
+    <g id="sheet">
+      <rect width="122" height="21" rx="3" fill="#fffdf8" stroke="#9eaaa5"/>
+      <path d="M9 8h61M9 13h78" stroke="#84928d" stroke-linecap="round"/>
+    </g>
+    <g id="marked">
+      <rect width="122" height="21" rx="3" fill="#e1eeea" stroke="#245d56" stroke-width="2"/>
+      <path d="M9 8h61M9 13h78" stroke="#325f58" stroke-linecap="round"/>
+      <path d="m101 15 8-9m-3 9 8-9m-3 9 8-9" stroke="#245d56" stroke-width="1.8"/>
+    </g>
+  </defs>
+  <rect width="560" height="142" rx="10" fill="#f8f4e9"/>
+  <g>
+    <use href="#sheet" x="18" y="13"/><use href="#marked" x="152" y="13"/><use href="#sheet" x="286" y="13"/><use href="#sheet" x="420" y="13"/>
+    <use href="#sheet" x="18" y="42"/><use href="#sheet" x="152" y="42"/><use href="#sheet" x="286" y="42"/><use href="#sheet" x="420" y="42"/>
+    <use href="#sheet" x="18" y="71"/><use href="#sheet" x="152" y="71"/><use href="#sheet" x="286" y="71"/><use href="#marked" x="420" y="71"/>
+    <use href="#marked" x="18" y="100"/><use href="#sheet" x="152" y="100"/><use href="#sheet" x="286" y="100"/><use href="#sheet" x="420" y="100"/>
+  </g>
+</svg>

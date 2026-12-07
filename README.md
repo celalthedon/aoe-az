@@ -1,39 +1,48 @@
 # Adaptive Open-Ended Examiner (AOE-AZ)
 
-Müəllim bir suala verilən 16 cavabdan yalnız üçünü yenidən yoxlaya bilirsə, hansı üçünü seçməlidir? AOE-AZ Azərbaycan dilində açıq tipli imtahan cavablarının meyarlar üzrə qiymətləndirilməsini və müəllim baxışına göndəriləcək cavabların seçilməsini araşdırır.
+**Müəllim 16 cavabdan yalnız üçünü yenidən yoxlaya bilirsə, hansı üçünü seçməlidir?** AOE-AZ Azərbaycan dilində açıq tipli imtahan cavablarının qiymətləndirilməsini və müəllim baxışına göndəriləcək cavabların seçilməsini araşdırır.
 
-Azərbaycan Dövlət İqtisad Universiteti (UNEC) bu iş üçün AOE-AZ layihəsinə **30 000 AZN daxili tədqiqat qrantı** ayırıb. Layihənin daha geniş istiqamətlərindən biri tələbənin cavabında göstərdiyi anlayışa uyğun növbəti sualı seçməkdir.
+Azərbaycan Dövlət İqtisad Universiteti (UNEC) layihəyə **30 000 AZN daxili tədqiqat qrantı** ayırıb. Bu araşdırma üzrə məqalə hazırlanır.
 
-## Buxarlanma nümunəsini işə salın
+![Dörd sırada 16 cavab vərəqi. Üç vərəq müəllim baxışının büdcəsini göstərmək üçün nümunə olaraq işarələnib.](docs/assets/review-budget.svg)
+
+*Üç işarə baxış büdcəsini göstərir. Vərəqlərin seçimi şərtidir.*
+
+## Bir bal niyə dəyişdi?
 
 <a name="run-the-scored-answer-example"></a>
 
-Sintetik nümunədə şagird duzlu suyun buxarlanması barədə belə yazır:
+![Sintetik buxarlanma nümunəsində səth detalı çatışmır. Müəllim su meyarını 2/2-dən 1/2-yə, ümumi balı 2/5-dən 1/5-ə endirir.](docs/assets/evaporation-review.svg)
 
 > Suyun bir hissəsi qaz halına keçib havaya qarışır.
 
-Bu cümlə suyun qaz halına keçdiyini göstərir. Suyun səthdən buxarlandığı isə cavabda izah olunmur. Əvvəlcədən hazırlanmış qiymətləndirmə təklifində su meyarına **2/2** bal verilir. Müəllim izahın çatışmayan hissəsini qeyd edib balı **1/2**-yə endirir. Bütün cavabın balı **2/5**-dən **1/5**-ə düşür. Proqram ilkin təklifi, müəllim düzəlişini və qüvvədə olan balı göstərir.
+Bu sintetik cavab suyun qaz halına keçdiyini göstərir. Buxarlanmanın səthdə getdiyi izah olunmadığı üçün müəllim su meyarının əvvəlcədən hazırlanmış **2/2** balını **1/2**-yə endirir. Bütün cavabın balı **2/5**-dən **1/5**-ə düşür.
 
-Repozitoriyanın kök qovluğundan Python 3.10 və ya daha yeni versiya ilə işlədin:
+Repozitoriyanın kökündə Python 3.10 və ya daha yeni versiya ilə işlədin.
 
 ```sh
 python -X utf8 -B -m app.scored_answer_example
 ```
 
-[Nümunənin mənbə kodu](app/scored_answer_example.py) · [Meyar balları və müəllim düzəlişi üzrə testlər](tests/test_scored_answer.py)
+[Nümunənin mənbə kodu](app/scored_answer_example.py) · [Qiymətləndirmə və müəllim düzəlişi üzrə testlər](tests/test_scored_answer.py)
 
 ## Hazırlanan məqalə
 
-Eyni müəllim baxışı büdcəsində rubrika üzrə cavabdan gətirilən dəlillərə əsaslanan seçim təsadüfi seçimdən və ya yalnız modelin bildirdiyi riskə əsaslanan seçimdən daha çox ciddi qiymətləndirmə səhvi aşkarlayırmı?
+Müəllimin baxış yerlərinin sayı eyni qaldıqda, cavabdakı dəlillər və rubrikadakı meyarlar təsadüfi seçimdən və ya yalnız modelin bildirdiyi riskə görə sıralamadan daha çox ciddi qiymətləndirmə səhvi aşkarlamağa kömək edirmi?
 
-Ciddi səhv ilkin model balı ilə müstəqil ekspert balı arasında **10 ballıq şkalada ən azı 2 bal mütləq fərq** deməkdir. Proqram nümunəsində isə maksimum bal 5-dir.
+Pilotda **ciddi səhv** ilkin bal ilə müstəqil ekspert balı arasında **10 ballıq şkalada ən azı 2 bal mütləq fərqdir**. Yuxarıdakı proqram nümunəsinin maksimum balı 5-dir.
 
-Pilotda iki sualın hər biri üzrə 16 mövcud cavab və üç müəllim baxışı yeri var. Layihə rəhbərinin məlumatına görə müəllim hər iki rubrikanı təsdiqləyib. Hər seçim qaydası baxışa cəmi altı cavab göndərə bilər. Qaydanın kənarda qoyduğu səhvləri ölçmək üçün 32 cavabın hamısına müstəqil ekspert balı lazımdır. Bu qiymətləndirmə gözlənilir və müqayisə davam edən tədqiqatın bir hissəsidir.
+- **İşlək nümunə.** Proqram meyar üzrə ilkin balı, cavabdan dəlili və müəllimin düzəlişini göstərir.
+- **Pilot.** İki sualın hər biri üzrə 16 mövcud cavab var. Layihə rəhbərinin məlumatına görə müəllim hər iki rubrikanı təsdiqləyib.
+- **Baxış büdcəsi.** Hər seçim qaydası bir sual üzrə 3, iki sual üzrə cəmi 6 cavab seçir.
+- **Gözlənilən mərhələ.** Hər qaydanın baxışdan kənarda qoyduğu səhvləri saymaq üçün 32 cavabın hamısı müstəqil ekspert tərəfindən qiymətləndirilməlidir.
+
+Layihənin daha geniş məqsədi tələbənin cavabında göstərdiyi anlayışa uyğun növbəti sualı seçməkdir.
 
 ## Qiymətləndirmə məlumatları
 
-Açıq repozitoriyada sintetik nümunələrdən istifadə olunur. Real tələbə cavabları, şəxsiyyəti müəyyənləşdirən məlumatlar, imtahan vərəqlərinin şəkilləri və müəllimin məxfi qeydləri girişə nəzarət olunan, universitetin təsdiqlədiyi məkanda saxlanmalıdır. [Məlumatların saxlanması qaydaları](docs/data-handling.md)
+Açıq repozitoriyadakı nümunələr sintetikdir. Tələbə cavabları, şəxsiyyəti müəyyənləşdirən məlumatlar, imtahan vərəqləri və məxfi qeydlər girişə nəzarət olunan, universitetin təsdiqlədiyi məkanda saxlanmalıdır. [Məlumatların saxlanması qaydaları](docs/data-handling.md)
 
 ## English summary
 
-AOE-AZ is a UNEC-funded research project on assessing open-ended answers in Azerbaijani. The study compares rubric-evidence-based referral, random selection, and model-reported risk under a fixed instructor review budget. Independent expert grading is pending for the 32-answer pilot. The repository includes a runnable synthetic example of rubric scoring and instructor correction.
+AOE-AZ is a UNEC-funded research project on open-ended assessment in Azerbaijani. The study compares evidence- and rubric-based review selection with random selection and ranking by model-reported risk. Independent grading of the 32 pilot answers is pending. The repository includes a runnable synthetic example of scoring and instructor correction.
