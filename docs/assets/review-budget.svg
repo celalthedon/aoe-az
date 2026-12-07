@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="162" viewBox="0 0 560 142" role="img" aria-labelledby="title desc">
-  <title id="title">16 cavabdan hansı 3-ü?</title>
-  <desc id="desc">Dörd sütun və dörd sırada 16 vərəq. Üçü qalın haşiyə və ştrixlə nümunə olaraq işarələnib.</desc>
+  <title id="title">Which three answers should be reviewed?</title>
+  <desc id="desc">Sixteen answer sheets in four rows. Three have a bold hatched outline to illustrate the instructor’s review budget.</desc>
   <defs>
     <g id="sheet">
       <rect width="122" height="21" rx="3" fill="#fffdf8" stroke="#9eaaa5"/>

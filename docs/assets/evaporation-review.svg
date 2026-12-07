@@ -1,18 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="640" height="366" viewBox="0 0 440 252" role="img" aria-labelledby="title desc">
-  <title id="title">Bir bal niyə dəyişdi?</title>
-  <desc id="desc">Suyun bir hissəsi qaz halına keçib havaya qarışır. Səth detalı çatışmır. Su meyarı 2/2-dən 1/2-yə və ümumi bal 2/5-dən 1/5-ə düşür.</desc>
+  <title id="title">Why did one point change?</title>
+  <desc id="desc">The translated answer mentions a change of state but omits the surface. The water criterion drops from 2/2 to 1/2 and the total from 2/5 to 1/5.</desc>
   <rect width="440" height="252" rx="8" fill="#f8f4e9"/>
   <g font-family="Segoe UI, Arial, system-ui, sans-serif" fill="#192824">
-    <text x="16" y="28" font-size="19" font-weight="600" fill="#245d56">Sintetik nümunə · sabit ilkin təklif</text>
-    <text x="16" y="60" font-size="22" font-weight="600">Suyun bir hissəsi qaz halına</text>
-    <text x="16" y="85" font-size="22" font-weight="600">keçib havaya qarışır.</text>
+    <text x="16" y="28" font-size="19" font-weight="600" fill="#245d56">Synthetic example · fixed initial score</text>
+    <text x="16" y="60" font-size="22" font-weight="600">Some of the water turns into a gas</text>
+    <text x="16" y="85" font-size="22" font-weight="600">and mixes with the air.</text>
     <path d="M16 101H424" stroke="#c6cdc3"/>
-    <text x="16" y="124" font-size="18" font-weight="600" fill="#245d56">Qaz halına keçid göstərilib</text>
-    <text x="16" y="147" font-size="18">Səthdən buxarlanma izah edilməyib</text>
+    <text x="16" y="124" font-size="18" font-weight="600" fill="#245d56">The answer describes a change of state</text>
+    <text x="16" y="147" font-size="18">It omits where evaporation happens</text>
     <rect x="16" y="164" width="199" height="71" rx="4" fill="#e1eeea" stroke="#75978d"/>
     <rect x="225" y="164" width="199" height="71" rx="4" fill="#fffdf8" stroke="#9eaaa5"/>
-    <text x="30" y="188" font-size="18" font-weight="600">Su meyarı</text>
-    <text x="239" y="188" font-size="18" font-weight="600">Ümumi bal</text>
+    <text x="30" y="188" font-size="18" font-weight="600">Water criterion</text>
+    <text x="239" y="188" font-size="18" font-weight="600">Total score</text>
     <text x="30" y="222" font-size="30" font-weight="650" fill="#245d56">2/2 → 1/2</text>
     <text x="239" y="222" font-size="30" font-weight="650">2/5 → 1/5</text>
   </g>
