@@ -1,40 +1,39 @@
 # Adaptive Open-Ended Examiner (AOE-AZ)
 
-AOE-AZ is a proposed university assessment system for open-ended answers in Azerbaijani. Instructors can use it to give students practice with questions that ask them to explain their reasoning, while reviewing rubric-based feedback and seeing where students may need more practice. Students answer in their own words and receive follow-up questions suited to what they have demonstrated so far.
+Müəllim bir suala verilən 16 cavabdan yalnız üçünü yenidən yoxlaya bilirsə, hansı üçünü seçməlidir? AOE-AZ Azərbaycan dilində açıq tipli imtahan cavablarının meyarlar üzrə qiymətləndirilməsini və müəllim baxışına göndəriləcək cavabların seçilməsini araşdırır.
 
-## Intended exam flow
+Azərbaycan Dövlət İqtisad Universiteti (UNEC) bu iş üçün AOE-AZ layihəsinə **30 000 AZN daxili tədqiqat qrantı** ayırıb. Layihənin daha geniş istiqamətlərindən biri tələbənin cavabında göstərdiyi anlayışa uyğun növbəti sualı seçməkdir.
 
-1. The instructor approves the questions, scoring rubrics, and course material for the assessment.
-2. The student submits an open-ended answer in Azerbaijani.
-3. The system proposes a score for each rubric criterion, cites supporting passages from the student's answer, and records evidence of understanding or possible misconceptions.
-4. The system uses that evidence to update its estimate of the student's knowledge and select a suitable next question.
-5. Uncertain assessments go to the instructor for review. The instructor can override the proposed scores. The decision history should link the answer evidence, proposed scores, instructor decisions, knowledge-estimate updates, and question selections so the instructor can trace how the assessment progressed.
+## Buxarlanma nümunəsini işə salın
 
-## Project status and next decision
+<a name="run-the-scored-answer-example"></a>
 
-This checkout contains a runnable example of a rubric-scored Azerbaijani answer and its instructor review. It uses a synthetic answer and a fixed scorer proposal. The full exam flow is planned. The first university pilot is intended for formative assessment with instructor oversight.
+Sintetik nümunədə şagird duzlu suyun buxarlanması barədə belə yazır:
 
-The scored-answer component exposes the original proposal, instructor decision, and effective scores and observations. The next design decision is how learner-state estimation and question selection should use that information. The backend framework, database, model provider, and training strategy are open. See the [design notes](docs/README.md).
+> Suyun bir hissəsi qaz halına keçib havaya qarışır.
 
-## Run the scored-answer example
+Bu cümlə suyun qaz halına keçdiyini göstərir. Suyun səthdən buxarlandığı isə cavabda izah olunmur. Əvvəlcədən hazırlanmış qiymətləndirmə təklifində su meyarına **2/2** bal verilir. Müəllim izahın çatışmayan hissəsini qeyd edib balı **1/2**-yə endirir. Bütün cavabın balı **2/5**-dən **1/5**-ə düşür. Proqram ilkin təklifi, müəllim düzəlişini və qüvvədə olan balı göstərir.
 
-From the repository root, run this command with Python 3.10 or later.
+Repozitoriyanın kök qovluğundan Python 3.10 və ya daha yeni versiya ilə işlədin:
 
-~~~sh
+```sh
 python -X utf8 -B -m app.scored_answer_example
-~~~
+```
 
-The example prints the fixed scorer proposal, its evidence, and the instructor correction with the effective scores. The "water" criterion shows how the instructor changes both the points and what the cited passage demonstrates.
+[Nümunənin mənbə kodu](app/scored_answer_example.py) · [Meyar balları və müəllim düzəlişi üzrə testlər](tests/test_scored_answer.py)
 
-## Repository map
+## Hazırlanan məqalə
 
-| Path | Purpose |
-| --- | --- |
-| [docs/](docs/) | System design notes and [assessment data guidance](docs/data-handling.md). |
-| [app/](app/) | Scored-answer component and synthetic example. |
-| [tests/](tests/) | Tests for scoring and review. |
-| [data/](data/) | Guidance on trackable schemas, synthetic examples, and local private data. |
+Eyni müəllim baxışı büdcəsində rubrika üzrə cavabdan gətirilən dəlillərə əsaslanan seçim təsadüfi seçimdən və ya yalnız modelin bildirdiyi riskə əsaslanan seçimdən daha çox ciddi qiymətləndirmə səhvi aşkarlayırmı?
 
-## Assessment data
+Ciddi səhv ilkin model balı ilə müstəqil ekspert balı arasında **10 ballıq şkalada ən azı 2 bal mütləq fərq** deməkdir. Proqram nümunəsində isə maksimum bal 5-dir.
 
-Keep real student responses, identifiable records, private teacher annotations, raw exam scans, and credentials outside version control. Use synthetic examples in tests and documentation. Safe schemas and documentation can be tracked. See the [assessment data guidance](docs/data-handling.md) for local handling.
+Pilotda iki sualın hər biri üzrə 16 mövcud cavab və üç müəllim baxışı yeri var. Layihə rəhbərinin məlumatına görə müəllim hər iki rubrikanı təsdiqləyib. Hər seçim qaydası baxışa cəmi altı cavab göndərə bilər. Qaydanın kənarda qoyduğu səhvləri ölçmək üçün 32 cavabın hamısına müstəqil ekspert balı lazımdır. Bu qiymətləndirmə gözlənilir və müqayisə davam edən tədqiqatın bir hissəsidir.
+
+## Qiymətləndirmə məlumatları
+
+Açıq repozitoriyada sintetik nümunələrdən istifadə olunur. Real tələbə cavabları, şəxsiyyəti müəyyənləşdirən məlumatlar, imtahan vərəqlərinin şəkilləri və müəllimin məxfi qeydləri girişə nəzarət olunan, universitetin təsdiqlədiyi məkanda saxlanmalıdır. [Məlumatların saxlanması qaydaları](docs/data-handling.md)
+
+## English summary
+
+AOE-AZ is a UNEC-funded research project on assessing open-ended answers in Azerbaijani. The study compares rubric-evidence-based referral, random selection, and model-reported risk under a fixed instructor review budget. Independent expert grading is pending for the 32-answer pilot. The repository includes a runnable synthetic example of rubric scoring and instructor correction.
